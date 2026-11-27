@@ -112,6 +112,35 @@ python -m pytest -k congestion -v
 
 La configuration pytest se trouve dans `pyproject.toml`.
 
+## Optimisation et profilage
+
+Le package sélectionne automatiquement le moteur de calcul le plus rapide
+disponible : Cython compilé, puis Numba, puis Python pur.
+
+```bash
+# Profilage cProfile
+python scripts/profile_simulation.py
+
+# Comparaison Python / Cython / Numba
+python scripts/benchmark_optimisations.py
+
+# Accélération Cython
+pip install ".[perf]"
+python setup_cython.py build_ext --inplace
+
+# Accélération Numba (utilisée automatiquement si installée)
+pip install numba
+```
+
+Le moteur actif est exposé par `performance.moteur_actif()`.
+
+## Couverture des tests
+
+```bash
+pip install ".[test]"
+python -m pytest --cov --cov-report=term-missing
+```
+
 ## Documentation
 
 Générer la documentation HTML :

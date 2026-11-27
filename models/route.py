@@ -2,6 +2,14 @@
 
 import math
 
+from core.exceptions import (
+    ParametreInvalideError,
+    RoutePleineError,
+    VehiculeDejaPresentError,
+    VehiculeInvalideError,
+)
+from performance import calculer_vitesse_cible
+
 
 class Route:
     """Portion de route linéaire accueillant des véhicules.
@@ -15,9 +23,11 @@ class Route:
         longueur: Longueur de la route, en kilomètres.
         limite_vitesse: Vitesse maximale autorisée, en km/h.
         vehicules: Liste des véhicules actuellement présents sur la route.
+        capacite: Nombre maximal de véhicules acceptés. Par défaut,
+            ``max(8, longueur * 1.8)``.
     """
 
-    def __init__(self, nom, longueur, limite_vitesse, vehicules=None):
+    def __init__(self, nom, longueur, limite_vitesse, vehicules=None, capacite=None):
         """Initialise une route.
 
         Args:
@@ -26,11 +36,15 @@ class Route:
             limite_vitesse: Vitesse maximale autorisée, en km/h.
             vehicules: Véhicules initialement présents sur la route. Par
                 défaut, la route est vide.
+            capacite: Capacité maximale de la route. Par défaut,
+                ``max(8, longueur * 1.8)``.
 
         Raises:
             TypeError: Si ``longueur`` ou ``limite_vitesse`` n'est pas un
                 nombre.
             ValueError: Si ``longueur`` ou ``limite_vitesse`` est négatif.
+            ParametreInvalideError: Si ``capacite`` est invalide.
+            RoutePleineError: Si la liste initiale dépasse la capacité.
         """
         if not isinstance(longueur, (int, float)) or isinstance(longueur, bool):
             raise TypeError("longueur doit être un nombre.")
@@ -40,24 +54,47 @@ class Route:
             raise TypeError("limite_vitesse doit être un nombre.")
         if limite_vitesse < 0:
             raise ValueError("limite_vitesse doit être positif ou nul.")
+        if capacite is not None and (
+            not isinstance(capacite, int) or isinstance(capacite, bool) or capacite < 0
+        ):
+            raise ParametreInvalideError("capacite doit être un entier positif ou nul.")
 
         self.nom = nom
         self.longueur = longueur
         self.limite_vitesse = limite_vitesse
+        self.capacite = capacite if capacite is not None else max(8, int(longueur * 1.8))
         self.vehicules = list(vehicules) if vehicules is not None else []
+        if len(self.vehicules) > self.capacite:
+            raise RoutePleineError(
+                f"La route {self.nom} ne peut pas accueillir plus de {self.capacite} véhicules."
+            )
         for vehicule in self.vehicules:
             vehicule.route_actuelle = self
 
     def ajouter_vehicule(self, vehicule):
-        """Ajoute un véhicule à la route s'il n'y est pas déjà.
+        """Ajoute un véhicule à la route.
 
         La ``route_actuelle`` du véhicule est systématiquement mise à jour.
 
         Args:
             vehicule: Véhicule à ajouter.
+
+        Raises:
+            ParametreInvalideError: Si ``vehicule`` n'est pas un véhicule valide.
+            VehiculeDejaPresentError: Si le véhicule est déjà sur la route.
+            RoutePleineError: Si la route a atteint sa capacité maximale.
         """
-        if vehicule not in self.vehicules:
-            self.vehicules.append(vehicule)
+        if vehicule is None or not hasattr(vehicule, "route_actuelle") or not hasattr(vehicule, "position"):
+            raise ParametreInvalideError("Le véhicule à ajouter est invalide.")
+        if vehicule in self.vehicules:
+            raise VehiculeDejaPresentError(
+                f"Le véhicule {getattr(vehicule, 'identifiant', '?')} est déjà présent sur la route {self.nom}."
+            )
+        if len(self.vehicules) >= self.capacite:
+            raise RoutePleineError(
+                f"La route {self.nom} est pleine ({self.capacite} véhicules maximum)."
+            )
+        self.vehicules.append(vehicule)
         vehicule.route_actuelle = self
 
     def mettre_a_jour_vehicules(self, delta_t=1, tour=0, pression_reseau=0.0, indice_route=0):
@@ -77,7 +114,13 @@ class Route:
 
         Returns:
             La liste des véhicules encore présents sur la route après mise à jour.
+
+        Raises:
+            ParametreInvalideError: Si ``delta_t`` est négatif ou non numérique.
         """
+        if not isinstance(delta_t, (int, float)) or isinstance(delta_t, bool) or delta_t < 0:
+            raise ParametreInvalideError("delta_t doit être un nombre positif ou nul.")
+
         vehicules_tries = sorted(self.vehicules, key=lambda vehicule: vehicule.position)
         densite = len(vehicules_tries) / max(self.longueur, 1)
 
@@ -91,14 +134,19 @@ class Route:
             pression_espacement = max(0.0, min(1.0, (2.5 - espacement) / 2.5))
             onde_circulation = 0.72 + 0.28 * math.sin((tour + indice_route * 3 + position) / 4)
             freinage_densite = min(0.75, densite * 0.24 + pression_reseau * 0.35)
-            cible = self.limite_vitesse * onde_circulation * (1 - freinage_densite) * (1 - 0.8 * pression_espacement)
-            cible = max(6.0, min(self.limite_vitesse, cible))
+            cible = calculer_vitesse_cible(
+                self.limite_vitesse, onde_circulation, freinage_densite, pression_espacement
+            )
 
             vehicule.vitesse += (cible - vehicule.vitesse) * 0.45
             vehicule.vitesse = max(4.0, min(self.limite_vitesse, vehicule.vitesse))
 
         for vehicule in list(self.vehicules):
-            vehicule.avancer(delta_t)
+            try:
+                vehicule.avancer(delta_t)
+            except (ParametreInvalideError, VehiculeInvalideError):
+                self.vehicules.remove(vehicule)
+                continue
             if vehicule.position >= self.longueur:
                 vehicule.position = self.longueur
                 vehicule.route_actuelle = None

@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from core.exceptions import FichierConfigurationIntrouvableError
 from core.simulateur import Simulateur
 
 
@@ -16,11 +17,9 @@ def test_configuration_par_defaut():
     assert simulateur._compteur_vehicules == 9
 
 
-def test_fichier_de_configuration_introuvable_utilise_le_defaut():
-    simulateur = Simulateur("/chemin/inexistant/config.json")
-
-    assert len(simulateur.reseau.routes) == 3
-    assert len(simulateur.vehicules) == 8
+def test_fichier_de_configuration_introuvable_leve_une_exception():
+    with pytest.raises(FichierConfigurationIntrouvableError):
+        Simulateur("/chemin/inexistant/config.json")
 
 
 def test_chargement_configuration_relative_au_projet():

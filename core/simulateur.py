@@ -10,6 +10,14 @@ import math
 from pathlib import Path
 
 from core.analyseur import Analyseur
+from core.exceptions import (
+    CalculStatistiqueError,
+    ConfigurationInvalideError,
+    FichierConfigurationIntrouvableError,
+    ParametreInvalideError,
+    RoutePleineError,
+    SimulateurError,
+)
 from models.reseau import ReseauRoutier
 from models.route import Route
 from models.vehicule import Vehicule
@@ -32,8 +40,14 @@ class Simulateur:
 
         Args:
             fichier_config: Chemin (absolu ou relatif à la racine du projet)
-                du fichier JSON de configuration. Si omis ou introuvable, la
-                configuration par défaut est utilisée.
+                du fichier JSON de configuration. Si omis, la configuration
+                par défaut est utilisée.
+
+        Raises:
+            FichierConfigurationIntrouvableError: Si le fichier demandé
+                n'existe pas.
+            ConfigurationInvalideError: Si le fichier est illisible, mal formé
+                ou contient des données invalides.
         """
         self.fichier_config = fichier_config
         self.reseau = ReseauRoutier()
@@ -53,32 +67,50 @@ class Simulateur:
         if not chemin.is_absolute():
             chemin = Path(__file__).resolve().parents[1] / chemin
 
-        if not chemin.exists():
-            self._config_par_defaut()
-            return
+        try:
+            with chemin.open("r", encoding="utf-8") as fichier:
+                donnees = json.load(fichier)
+        except FileNotFoundError as exc:
+            raise FichierConfigurationIntrouvableError(
+                f"Fichier de configuration introuvable : {chemin}"
+            ) from exc
+        except json.JSONDecodeError as exc:
+            raise ConfigurationInvalideError(
+                f"Le fichier de configuration {chemin} n'est pas un JSON valide."
+            ) from exc
+        except OSError as exc:
+            raise ConfigurationInvalideError(
+                f"Impossible de lire le fichier de configuration {chemin}."
+            ) from exc
 
-        with chemin.open("r", encoding="utf-8") as fichier:
-            donnees = json.load(fichier)
+        if not isinstance(donnees, dict):
+            raise ConfigurationInvalideError("La configuration doit être un objet JSON.")
 
-        for route_data in donnees.get("routes", []):
-            route = Route(
-                nom=route_data.get("nom", "Route"),
-                longueur=route_data.get("longueur", 0),
-                limite_vitesse=route_data.get("limite_vitesse", 50),
-            )
-            for vehicule_data in route_data.get("vehicules", []):
-                vehicule = Vehicule(
-                    position=vehicule_data.get("position", 0),
-                    vitesse=vehicule_data.get("vitesse", 0),
-                    route_actuelle=route,
-                    identifiant=vehicule_data.get("identifiant", f"V-{len(self.vehicules) + 1}"),
+        try:
+            for route_data in donnees.get("routes", []):
+                route = Route(
+                    nom=route_data.get("nom", "Route"),
+                    longueur=route_data.get("longueur", 0),
+                    limite_vitesse=route_data.get("limite_vitesse", 50),
                 )
-                route.ajouter_vehicule(vehicule)
-                self.vehicules.append(vehicule)
-            self.reseau.ajouter_route(route)
+                for vehicule_data in route_data.get("vehicules", []):
+                    vehicule = Vehicule(
+                        position=vehicule_data.get("position", 0),
+                        vitesse=vehicule_data.get("vitesse", 0),
+                        route_actuelle=route,
+                        identifiant=vehicule_data.get("identifiant", f"V-{len(self.vehicules) + 1}"),
+                    )
+                    route.ajouter_vehicule(vehicule)
+                    self.vehicules.append(vehicule)
+                self.reseau.ajouter_route(route)
 
-        for intersection in donnees.get("intersections", []):
-            self.reseau.ajouter_intersection(intersection)
+            for intersection in donnees.get("intersections", []):
+                self.reseau.ajouter_intersection(intersection)
+        except (AttributeError, RoutePleineError, TypeError, ValueError) as exc:
+            raise ConfigurationInvalideError(
+                f"Données invalides dans le fichier de configuration {chemin}."
+            ) from exc
+
         self._synchroniser_compteur_vehicules()
 
     def _config_par_defaut(self):
@@ -153,7 +185,10 @@ class Simulateur:
             self._compteur_vehicules += 1
             vitesse_depart = route.limite_vitesse * (0.35 + 0.4 * intensite_flux)
             vehicule = Vehicule(0.0, vitesse_depart, route, identifiant)
-            route.ajouter_vehicule(vehicule)
+            try:
+                route.ajouter_vehicule(vehicule)
+            except RoutePleineError:
+                continue
             self.vehicules.append(vehicule)
 
     def lancer_simulation(self, n_tours=60, delta_t=1):
@@ -171,47 +206,56 @@ class Simulateur:
         Raises:
             TypeError: Si ``n_tours`` n'est pas un entier ou si ``delta_t``
                 n'est pas un nombre.
-            ValueError: Si ``n_tours`` est négatif ou si ``delta_t`` est
-                inférieur ou égal à zéro.
+            ParametreInvalideError: Si ``n_tours`` est négatif ou si
+                ``delta_t`` est inférieur ou égal à zéro.
+            CalculStatistiqueError: Si un calcul statistique échoue pendant
+                la simulation.
+            SimulateurError: Si une autre erreur survient pendant la boucle de
+                simulation.
         """
         if not isinstance(n_tours, int) or isinstance(n_tours, bool):
             raise TypeError("n_tours doit être un entier.")
         if n_tours < 0:
-            raise ValueError("n_tours doit être positif ou nul.")
+            raise ParametreInvalideError("n_tours doit être positif ou nul.")
         if not isinstance(delta_t, (int, float)) or isinstance(delta_t, bool):
             raise TypeError("delta_t doit être un nombre.")
         if delta_t <= 0:
-            raise ValueError("delta_t doit être strictement positif.")
+            raise ParametreInvalideError("delta_t doit être strictement positif.")
 
         self.statistiques = []
-        for tour in range(1, n_tours + 1):
-            self._injecter_vehicules(tour)
-            pression_reseau = self._pression_reseau()
+        try:
+            for tour in range(1, n_tours + 1):
+                self._injecter_vehicules(tour)
+                pression_reseau = self._pression_reseau()
 
-            for indice_route, route in enumerate(self.reseau.routes):
-                route.mettre_a_jour_vehicules(
-                    delta_t=delta_t,
-                    tour=tour,
-                    pression_reseau=pression_reseau,
-                    indice_route=indice_route,
-                )
+                for indice_route, route in enumerate(self.reseau.routes):
+                    route.mettre_a_jour_vehicules(
+                        delta_t=delta_t,
+                        tour=tour,
+                        pression_reseau=pression_reseau,
+                        indice_route=indice_route,
+                    )
 
-            vitesses_actives = [vehicule.vitesse for vehicule in self.vehicules if vehicule.route_actuelle is not None]
-            vitesse_min = min(vitesses_actives) if vitesses_actives else 0.0
-            vitesse_max = max(vitesses_actives) if vitesses_actives else 0.0
-            zones_congestion = self.analyseur.calc_zones_congestion(self.reseau)
+                vitesses_actives = [vehicule.vitesse for vehicule in self.vehicules if vehicule.route_actuelle is not None]
+                vitesse_min = min(vitesses_actives) if vitesses_actives else 0.0
+                vitesse_max = max(vitesses_actives) if vitesses_actives else 0.0
+                zones_congestion = self.analyseur.calc_zones_congestion(self.reseau)
 
-            stat = {
-                "tour": tour,
-                "delta_t": delta_t,
-                "vitesse_moyenne": self.analyseur.calc_vitesse_moyenne(self.vehicules),
-                "vitesse_min": vitesse_min,
-                "vitesse_max": vitesse_max,
-                "zones_congestion": zones_congestion,
-                "routes_congestionnees": len(zones_congestion),
-                "vehicules_actifs": len(vitesses_actives),
-                "pression_reseau": pression_reseau,
-            }
-            self.statistiques.append(stat)
+                stat = {
+                    "tour": tour,
+                    "delta_t": delta_t,
+                    "vitesse_moyenne": self.analyseur.calc_vitesse_moyenne(self.vehicules),
+                    "vitesse_min": vitesse_min,
+                    "vitesse_max": vitesse_max,
+                    "zones_congestion": zones_congestion,
+                    "routes_congestionnees": len(zones_congestion),
+                    "vehicules_actifs": len(vitesses_actives),
+                    "pression_reseau": pression_reseau,
+                }
+                self.statistiques.append(stat)
+        except ZeroDivisionError as exc:
+            raise CalculStatistiqueError("Division par zéro pendant la simulation.") from exc
+        except Exception as exc:
+            raise SimulateurError(f"Échec de la simulation au tour {len(self.statistiques) + 1}.") from exc
 
         return self.statistiques

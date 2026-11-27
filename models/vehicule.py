@@ -1,5 +1,8 @@
 """Modèle représentant un véhicule circulant sur une route."""
 
+from core.exceptions import ParametreInvalideError, VehiculeInvalideError
+from performance import calculer_nouvelle_position
+
 
 class Vehicule:
     """Véhicule évoluant sur une route du réseau routier.
@@ -40,19 +43,32 @@ class Vehicule:
 
         Returns:
             Distance réellement parcourue pendant ``delta_t``, en kilomètres.
+
+        Raises:
+            ParametreInvalideError: Si ``delta_t`` n'est pas un nombre positif
+                ou nul.
+            VehiculeInvalideError: Si la position ou la vitesse du véhicule
+                est négative ou non numérique.
         """
+        if not isinstance(delta_t, (int, float)) or isinstance(delta_t, bool) or delta_t < 0:
+            raise ParametreInvalideError("delta_t doit être un nombre positif ou nul.")
+        if not isinstance(self.position, (int, float)) or isinstance(self.position, bool) or self.position < 0:
+            raise VehiculeInvalideError("La position du véhicule doit être positive ou nulle.")
+        if not isinstance(self.vitesse, (int, float)) or isinstance(self.vitesse, bool) or self.vitesse < 0:
+            raise VehiculeInvalideError("La vitesse du véhicule doit être positive ou nulle.")
+
         if self.route_actuelle is None:
             return 0.0
 
-        distance_km = max(self.vitesse, 0) * (delta_t / 60)
-        nouvelle_position = self.position + distance_km
         limite_route = self.route_actuelle.longueur
+        nouvelle_position, distance_km, sortie = calculer_nouvelle_position(
+            self.position, self.vitesse, delta_t, limite_route
+        )
 
-        if nouvelle_position >= limite_route:
-            distance_restante = limite_route - self.position
+        if sortie:
             self.position = limite_route
             self.route_actuelle = None
-            return max(distance_restante, 0.0)
+            return distance_km
 
         self.position = nouvelle_position
         return distance_km
@@ -65,7 +81,14 @@ class Vehicule:
 
         Returns:
             La nouvelle route attribuée au véhicule.
+
+        Raises:
+            ParametreInvalideError: Si ``nouvelle_route`` est absente ou ne
+                ressemble pas à une route.
         """
+        if nouvelle_route is None or not hasattr(nouvelle_route, "longueur") or not hasattr(nouvelle_route, "vehicules"):
+            raise ParametreInvalideError("La route de destination est invalide.")
+
         self.route_actuelle = nouvelle_route
         self.position = 0
         return nouvelle_route

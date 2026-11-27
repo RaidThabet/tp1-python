@@ -2,6 +2,7 @@
 
 import pytest
 
+from core.exceptions import VehiculeInvalideError
 from models.route import Route
 from models.vehicule import Vehicule
 
@@ -34,12 +35,12 @@ def test_avancer_calcule_la_distance_parcourue():
     assert vehicule.route_actuelle is route
 
 
-def test_avancer_avec_vitesse_negative_ne_recule_pas():
+def test_avancer_avec_vitesse_negative_leve_une_exception():
     route = Route("A1", 10, 80)
     vehicule = Vehicule(position=1.0, vitesse=-20, route_actuelle=route, identifiant="V1")
 
-    assert vehicule.avancer(delta_t=10) == 0.0
-    assert vehicule.position == 1.0
+    with pytest.raises(VehiculeInvalideError):
+        vehicule.avancer(delta_t=10)
 
 
 def test_avancer_au_dela_de_la_route_la_quitte():

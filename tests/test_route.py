@@ -2,6 +2,7 @@
 
 import pytest
 
+from core.exceptions import VehiculeDejaPresentError
 from models.route import Route
 from models.vehicule import Vehicule
 
@@ -33,12 +34,14 @@ def test_initialisation_attribue_la_route_aux_vehicules():
     assert vehicule in route.vehicules
 
 
-def test_ajouter_vehicule_evite_les_doublons():
+def test_ajouter_vehicule_refuse_les_doublons():
     route = Route("A1", 10, 80)
     vehicule = Vehicule(0.5, 30, None, "V1")
 
     route.ajouter_vehicule(vehicule)
-    route.ajouter_vehicule(vehicule)
+
+    with pytest.raises(VehiculeDejaPresentError):
+        route.ajouter_vehicule(vehicule)
 
     assert route.vehicules == [vehicule]
     assert vehicule.route_actuelle is route

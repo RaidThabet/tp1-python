@@ -44,3 +44,24 @@ def test_affichage_genere_le_graphique_et_le_resume(monkeypatch, capsys):
     assert "Tour final: 2, vitesse moyenne: 35.00 km/h" in sortie
     assert "Véhicules actifs: 4" in sortie
     assert "  - A1: 30.00 km/h" in sortie
+
+
+def test_affichage_sans_congestion(monkeypatch, capsys):
+    monkeypatch.setattr("out.affichage.plt.savefig", lambda *args, **kwargs: None)
+    monkeypatch.setattr("out.affichage.plt.close", lambda: None)
+
+    statistiques = [
+        {
+            "tour": 1,
+            "vitesse_moyenne": 40.0,
+            "vitesse_min": 20.0,
+            "vitesse_max": 60.0,
+            "zones_congestion": [],
+            "routes_congestionnees": 0,
+            "vehicules_actifs": 5,
+        }
+    ]
+
+    afficher_statistiques(statistiques)
+
+    assert "Aucune zone de congestion détectée." in capsys.readouterr().out

@@ -3,3 +3,9 @@
 __pycache__/
 *.py[cod]
 docs/_build/
+build/
+*.so
+*.c
+*.prof
+.coverage
+htmlcov/

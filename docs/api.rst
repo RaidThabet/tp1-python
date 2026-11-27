@@ -32,6 +32,24 @@ Moteur de simulation
    :undoc-members:
    :show-inheritance:
 
+.. automodule:: core.exceptions
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Optimisations
+-------------
+
+.. automodule:: performance
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. automodule:: performance.kernels
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 Sorties
 -------
 
