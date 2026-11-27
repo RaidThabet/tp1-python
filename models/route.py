@@ -26,7 +26,21 @@ class Route:
             limite_vitesse: Vitesse maximale autorisée, en km/h.
             vehicules: Véhicules initialement présents sur la route. Par
                 défaut, la route est vide.
+
+        Raises:
+            TypeError: Si ``longueur`` ou ``limite_vitesse`` n'est pas un
+                nombre.
+            ValueError: Si ``longueur`` ou ``limite_vitesse`` est négatif.
         """
+        if not isinstance(longueur, (int, float)) or isinstance(longueur, bool):
+            raise TypeError("longueur doit être un nombre.")
+        if longueur < 0:
+            raise ValueError("longueur doit être positif ou nul.")
+        if not isinstance(limite_vitesse, (int, float)) or isinstance(limite_vitesse, bool):
+            raise TypeError("limite_vitesse doit être un nombre.")
+        if limite_vitesse < 0:
+            raise ValueError("limite_vitesse doit être positif ou nul.")
+
         self.nom = nom
         self.longueur = longueur
         self.limite_vitesse = limite_vitesse

@@ -105,3 +105,51 @@ def test_simulation_sans_tour():
     simulateur = Simulateur()
 
     assert simulateur.lancer_simulation(n_tours=0) == []
+
+
+def test_simulation_refuse_un_nombre_de_tours_negatif():
+    simulateur = Simulateur()
+
+    with pytest.raises(ValueError):
+        simulateur.lancer_simulation(n_tours=-1)
+
+
+def test_simulation_refuse_un_type_de_tours_invalide():
+    simulateur = Simulateur()
+
+    with pytest.raises(TypeError):
+        simulateur.lancer_simulation(n_tours="10")
+
+
+def test_simulation_refuse_un_delta_t_invalide():
+    simulateur = Simulateur()
+
+    with pytest.raises(ValueError):
+        simulateur.lancer_simulation(n_tours=1, delta_t=0)
+
+    with pytest.raises(ValueError):
+        simulateur.lancer_simulation(n_tours=1, delta_t=-2)
+
+    with pytest.raises(TypeError):
+        simulateur.lancer_simulation(n_tours=1, delta_t="1")
+
+
+def test_simulation_deplace_les_vehicules_et_respecte_le_reseau():
+    simulateur = Simulateur()
+    positions_initiales = {vehicule.identifiant: vehicule.position for vehicule in simulateur.vehicules}
+
+    simulateur.lancer_simulation(n_tours=10, delta_t=1)
+
+    deplaces = [
+        vehicule
+        for vehicule in simulateur.vehicules
+        if vehicule.identifiant in positions_initiales
+        and vehicule.position > positions_initiales[vehicule.identifiant]
+    ]
+    assert deplaces
+
+    for route in simulateur.reseau.routes:
+        for vehicule in route.vehicules:
+            assert 0 <= vehicule.position <= route.longueur
+            assert 4.0 <= vehicule.vitesse <= route.limite_vitesse
+            assert vehicule.route_actuelle is route

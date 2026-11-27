@@ -167,7 +167,22 @@ class Simulateur:
             La liste des statistiques, une entrée par tour. Chaque entrée
             contient le tour, les vitesses moyenne/min/max, les zones de
             congestion, le nombre de véhicules actifs et la pression réseau.
+
+        Raises:
+            TypeError: Si ``n_tours`` n'est pas un entier ou si ``delta_t``
+                n'est pas un nombre.
+            ValueError: Si ``n_tours`` est négatif ou si ``delta_t`` est
+                inférieur ou égal à zéro.
         """
+        if not isinstance(n_tours, int) or isinstance(n_tours, bool):
+            raise TypeError("n_tours doit être un entier.")
+        if n_tours < 0:
+            raise ValueError("n_tours doit être positif ou nul.")
+        if not isinstance(delta_t, (int, float)) or isinstance(delta_t, bool):
+            raise TypeError("delta_t doit être un nombre.")
+        if delta_t <= 0:
+            raise ValueError("delta_t doit être strictement positif.")
+
         self.statistiques = []
         for tour in range(1, n_tours + 1):
             self._injecter_vehicules(tour)

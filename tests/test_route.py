@@ -6,6 +6,20 @@ from models.route import Route
 from models.vehicule import Vehicule
 
 
+@pytest.mark.parametrize(
+    ("longueur", "limite_vitesse", "exception"),
+    [
+        (-1, 80, ValueError),
+        (10, -1, ValueError),
+        ("10", 80, TypeError),
+        (10, "80", TypeError),
+    ],
+)
+def test_initialisation_refuse_les_parametres_invalides(longueur, limite_vitesse, exception):
+    with pytest.raises(exception):
+        Route("A1", longueur, limite_vitesse)
+
+
 def test_initialisation_attribue_la_route_aux_vehicules():
     route = Route("A1", 10, 80)
     vehicule = Vehicule(0.5, 30, None, "V1")
