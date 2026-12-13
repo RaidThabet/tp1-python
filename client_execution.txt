@@ -1,0 +1,27 @@
+$ /tmp/opencode/client_env/bin/python -m pip show traffic-simulator-raidthabet
+Name: traffic-simulator-raidthabet
+Version: 1.0.0
+Summary: Package Python de simulation de trafic routier
+Home-page: 
+Author: Raid Thabet
+Author-email: 
+License-Expression: MIT
+Location: /tmp/opencode/client_env/lib/python3.14/site-packages
+Requires: matplotlib
+Required-by: 
+
+$ /tmp/opencode/client_env/bin/python -c 'import traffic_simulator; print(traffic_simulator.__file__)'
+/tmp/opencode/client_env/lib/python3.14/site-packages/traffic_simulator/__init__.py
+
+$ python '/home/raidthabet/Documents/ING 3/Python/TP/TP1/tp1/client.py'
+Réseau chargé : A1, B2, C3
+Véhicules initiaux : 3
+Route ajoutée : D4 (8.0 km, 70 km/h)
+Véhicules ajoutés : 3
+Tours simulés    : 30
+Vitesse moyenne  : 40.64 km/h
+Véhicules actifs : 16
+Routes congestionnées : 2
+  - A1: 47.64 km/h
+  - C3: 27.18 km/h
+Résultats exportés : resultats_client.json

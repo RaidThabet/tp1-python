@@ -5,12 +5,13 @@ de réseau, injecte des véhicules au fil des tours et collecte des statistiques
 d'évolution (vitesses, congestion, pression réseau).
 """
 
+from importlib import resources
 import json
 import math
 from pathlib import Path
 
-from core.analyseur import Analyseur
-from core.exceptions import (
+from traffic_simulator.core.analyseur import Analyseur
+from traffic_simulator.core.exceptions import (
     CalculStatistiqueError,
     ConfigurationInvalideError,
     FichierConfigurationIntrouvableError,
@@ -18,9 +19,9 @@ from core.exceptions import (
     RoutePleineError,
     SimulateurError,
 )
-from models.reseau import ReseauRoutier
-from models.route import Route
-from models.vehicule import Vehicule
+from traffic_simulator.models.reseau import ReseauRoutier
+from traffic_simulator.models.route import Route
+from traffic_simulator.models.vehicule import Vehicule
 
 
 class Simulateur:
@@ -64,8 +65,9 @@ class Simulateur:
             return
 
         chemin = Path(self.fichier_config)
-        if not chemin.is_absolute():
-            chemin = Path(__file__).resolve().parents[1] / chemin
+        if not chemin.is_absolute() and not chemin.exists():
+            if self.fichier_config in ("data/config_reseau.json", "config_reseau.json"):
+                chemin = resources.files("traffic_simulator.data") / "config_reseau.json"
 
         try:
             with chemin.open("r", encoding="utf-8") as fichier:

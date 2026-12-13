@@ -5,7 +5,7 @@ Cinq cas sont couverts : deux cas normaux, un cas limite et deux cas invalides.
 
 import pytest
 
-from models.route import Route
+from traffic_simulator.models.route import Route
 
 
 @pytest.mark.parametrize(

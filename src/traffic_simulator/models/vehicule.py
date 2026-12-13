@@ -1,7 +1,7 @@
 """Modèle représentant un véhicule circulant sur une route."""
 
-from core.exceptions import ParametreInvalideError, VehiculeInvalideError
-from performance import calculer_nouvelle_position
+from traffic_simulator.core.exceptions import ParametreInvalideError, VehiculeInvalideError
+from traffic_simulator.performance import calculer_nouvelle_position
 
 
 class Vehicule:

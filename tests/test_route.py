@@ -2,9 +2,9 @@
 
 import pytest
 
-from core.exceptions import VehiculeDejaPresentError
-from models.route import Route
-from models.vehicule import Vehicule
+from traffic_simulator.core.exceptions import VehiculeDejaPresentError
+from traffic_simulator.models.route import Route
+from traffic_simulator.models.vehicule import Vehicule
 
 
 @pytest.mark.parametrize(

@@ -1,21 +1,12 @@
 """Configuration pytest commune aux tests.
 
-Ajoute la racine du projet au ``sys.path`` afin que les paquets ``models``,
-``core`` et ``out`` soient importables quel que soit le répertoire courant.
-Fournit aussi les fixtures de base utilisées par les tests.
+Fournit les fixtures de base utilisées par les tests.
 """
-
-import sys
-from pathlib import Path
 
 import pytest
 
-RACINE_PROJET = Path(__file__).resolve().parents[1]
-if str(RACINE_PROJET) not in sys.path:
-    sys.path.insert(0, str(RACINE_PROJET))
-
-from models.route import Route  # noqa: E402
-from models.vehicule import Vehicule  # noqa: E402
+from traffic_simulator.models.route import Route
+from traffic_simulator.models.vehicule import Vehicule
 
 
 @pytest.fixture

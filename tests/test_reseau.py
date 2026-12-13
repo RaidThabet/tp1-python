@@ -1,7 +1,7 @@
 """Tests unitaires du modèle :class:`models.reseau.ReseauRoutier`."""
 
-from models.reseau import ReseauRoutier
-from models.route import Route
+from traffic_simulator.models.reseau import ReseauRoutier
+from traffic_simulator.models.route import Route
 
 
 def test_ajouter_route_evite_les_doublons():

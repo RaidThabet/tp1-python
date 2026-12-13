@@ -4,17 +4,17 @@ Référence de l'API
 Modèles
 -------
 
-.. automodule:: models.vehicule
+.. automodule:: traffic_simulator.models.vehicule
    :members:
    :undoc-members:
    :show-inheritance:
 
-.. automodule:: models.route
+.. automodule:: traffic_simulator.models.route
    :members:
    :undoc-members:
    :show-inheritance:
 
-.. automodule:: models.reseau
+.. automodule:: traffic_simulator.models.reseau
    :members:
    :undoc-members:
    :show-inheritance:
@@ -22,17 +22,17 @@ Modèles
 Moteur de simulation
 --------------------
 
-.. automodule:: core.analyseur
+.. automodule:: traffic_simulator.core.analyseur
    :members:
    :undoc-members:
    :show-inheritance:
 
-.. automodule:: core.simulateur
+.. automodule:: traffic_simulator.core.simulateur
    :members:
    :undoc-members:
    :show-inheritance:
 
-.. automodule:: core.exceptions
+.. automodule:: traffic_simulator.core.exceptions
    :members:
    :undoc-members:
    :show-inheritance:
@@ -40,12 +40,12 @@ Moteur de simulation
 Optimisations
 -------------
 
-.. automodule:: performance
+.. automodule:: traffic_simulator.performance
    :members:
    :undoc-members:
    :show-inheritance:
 
-.. automodule:: performance.kernels
+.. automodule:: traffic_simulator.performance.kernels
    :members:
    :undoc-members:
    :show-inheritance:
@@ -53,12 +53,12 @@ Optimisations
 Sorties
 -------
 
-.. automodule:: out.affichage
+.. automodule:: traffic_simulator.out.affichage
    :members:
    :undoc-members:
    :show-inheritance:
 
-.. automodule:: out.export
+.. automodule:: traffic_simulator.out.export
    :members:
    :undoc-members:
    :show-inheritance:

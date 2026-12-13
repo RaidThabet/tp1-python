@@ -8,12 +8,12 @@ import sys
 import time
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parents[1]
+RACINE = Path(__file__).resolve().parents[1] / "src"
 if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
 
-import performance  # noqa: E402
-from performance import kernels as noyaux_python  # noqa: E402
+from traffic_simulator import performance  # noqa: E402
+from traffic_simulator.performance import kernels as noyaux_python  # noqa: E402
 
 
 def mesurer(fonction, iterations=200_000):
@@ -32,7 +32,7 @@ def main():
         moteurs.append((performance.moteur_actif(), performance))
 
     try:
-        from performance import kernels_numba
+        from traffic_simulator.performance import kernels_numba
     except ImportError:
         pass
     else:

@@ -1,6 +1,6 @@
 """Tests unitaires de :func:`out.affichage.afficher_statistiques`."""
 
-from out.affichage import afficher_statistiques
+from traffic_simulator.out.affichage import afficher_statistiques
 
 
 def test_affichage_sans_statistiques(capsys):
@@ -11,8 +11,8 @@ def test_affichage_sans_statistiques(capsys):
 
 def test_affichage_genere_le_graphique_et_le_resume(monkeypatch, capsys):
     sauvegardes = []
-    monkeypatch.setattr("out.affichage.plt.savefig", lambda chemin, dpi=None: sauvegardes.append(chemin))
-    monkeypatch.setattr("out.affichage.plt.close", lambda: None)
+    monkeypatch.setattr("traffic_simulator.out.affichage.plt.savefig", lambda chemin, dpi=None: sauvegardes.append(chemin))
+    monkeypatch.setattr("traffic_simulator.out.affichage.plt.close", lambda: None)
 
     statistiques = [
         {
@@ -47,8 +47,8 @@ def test_affichage_genere_le_graphique_et_le_resume(monkeypatch, capsys):
 
 
 def test_affichage_sans_congestion(monkeypatch, capsys):
-    monkeypatch.setattr("out.affichage.plt.savefig", lambda *args, **kwargs: None)
-    monkeypatch.setattr("out.affichage.plt.close", lambda: None)
+    monkeypatch.setattr("traffic_simulator.out.affichage.plt.savefig", lambda *args, **kwargs: None)
+    monkeypatch.setattr("traffic_simulator.out.affichage.plt.close", lambda: None)
 
     statistiques = [
         {

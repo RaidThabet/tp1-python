@@ -1,0 +1,752 @@
+[
+  {
+    "tour": 1,
+    "delta_t": 1,
+    "vitesse_moyenne": 38.758580603752684,
+    "vitesse_min": 35.50842436799874,
+    "vitesse_max": 42.19256391816626,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 40.38365872162966,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 2
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 35.50842436799874,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 1
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 41.01672605204492,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 3,
+    "vehicules_actifs": 3,
+    "pression_reseau": 0.1003344481605351
+  },
+  {
+    "tour": 2,
+    "delta_t": 1,
+    "vitesse_moyenne": 48.00015472746514,
+    "vitesse_min": 44.81012554954664,
+    "vitesse_max": 53.53367155159438,
+    "zones_congestion": [
+      {
+        "route": "D4",
+        "vitesse_moyenne": 36.861126839608374,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 3,
+    "pression_reseau": 0.1003344481605351
+  },
+  {
+    "tour": 3,
+    "delta_t": 1,
+    "vitesse_moyenne": 52.86160716929135,
+    "vitesse_min": 46.99647270131693,
+    "vitesse_max": 61.34629018860122,
+    "zones_congestion": [
+      {
+        "route": "D4",
+        "vitesse_moyenne": 33.60636317255554,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 4,
+    "pression_reseau": 0.11705685618729096
+  },
+  {
+    "tour": 4,
+    "delta_t": 1,
+    "vitesse_moyenne": 54.519957087692454,
+    "vitesse_min": 46.77889273701219,
+    "vitesse_max": 65.87228767100353,
+    "zones_congestion": [
+      {
+        "route": "D4",
+        "vitesse_moyenne": 30.842657985818686,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 5,
+    "pression_reseau": 0.13377926421404682
+  },
+  {
+    "tour": 5,
+    "delta_t": 1,
+    "vitesse_moyenne": 53.59024397412578,
+    "vitesse_min": 37.57900814117448,
+    "vitesse_max": 68.03020377281935,
+    "zones_congestion": [
+      {
+        "route": "D4",
+        "vitesse_moyenne": 28.40146215660606,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 6,
+    "pression_reseau": 0.15050167224080266
+  },
+  {
+    "tour": 6,
+    "delta_t": 1,
+    "vitesse_moyenne": 52.662306480047945,
+    "vitesse_min": 36.24715803612266,
+    "vitesse_max": 66.30484825189063,
+    "zones_congestion": [
+      {
+        "route": "D4",
+        "vitesse_moyenne": 28.717579532653993,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 8,
+    "pression_reseau": 0.18394648829431437
+  },
+  {
+    "tour": 7,
+    "delta_t": 1,
+    "vitesse_moyenne": 51.320558115185044,
+    "vitesse_min": 33.29871347492576,
+    "vitesse_max": 64.71706794636677,
+    "zones_congestion": [
+      {
+        "route": "D4",
+        "vitesse_moyenne": 25.22704982560752,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 8,
+    "pression_reseau": 0.18394648829431437
+  },
+  {
+    "tour": 8,
+    "delta_t": 1,
+    "vitesse_moyenne": 48.123678323160135,
+    "vitesse_min": 27.943324405858775,
+    "vitesse_max": 62.74661615956275,
+    "zones_congestion": [
+      {
+        "route": "D4",
+        "vitesse_moyenne": 22.44064606546637,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 9,
+    "pression_reseau": 0.2006688963210702
+  },
+  {
+    "tour": 9,
+    "delta_t": 1,
+    "vitesse_moyenne": 45.37529201817581,
+    "vitesse_min": 23.79779551260871,
+    "vitesse_max": 60.46257734648697,
+    "zones_congestion": [
+      {
+        "route": "C3",
+        "vitesse_moyenne": 28.617639279155668,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 1
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 20.44312399575236,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 2,
+    "vehicules_actifs": 10,
+    "pression_reseau": 0.21739130434782608
+  },
+  {
+    "tour": 10,
+    "delta_t": 1,
+    "vitesse_moyenne": 39.789425158193254,
+    "vitesse_min": 20.911348210343732,
+    "vitesse_max": 59.39356726429393,
+    "zones_congestion": [
+      {
+        "route": "C3",
+        "vitesse_moyenne": 26.48464524681934,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 2
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 19.203868159994926,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 2,
+    "vehicules_actifs": 11,
+    "pression_reseau": 0.23411371237458192
+  },
+  {
+    "tour": 11,
+    "delta_t": 1,
+    "vitesse_moyenne": 35.637471236280376,
+    "vitesse_min": 19.26873107205283,
+    "vitesse_max": 57.01777680757733,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 44.92783052827882,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 5
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 33.681743013154765,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 3
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 23.529535423086468,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 2
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 18.687753128445564,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 4,
+    "vehicules_actifs": 11,
+    "pression_reseau": 0.23411371237458192
+  },
+  {
+    "tour": 12,
+    "delta_t": 1,
+    "vitesse_moyenne": 33.02948399937608,
+    "vitesse_min": 18.56110532116137,
+    "vitesse_max": 54.25042174940384,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 44.784303137721935,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 5
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 30.931806832241723,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 4
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 21.057814551050395,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 3
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 18.555544853791112,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 4,
+    "vehicules_actifs": 13,
+    "pression_reseau": 0.2842809364548495
+  },
+  {
+    "tour": 13,
+    "delta_t": 1,
+    "vitesse_moyenne": 29.482716148857612,
+    "vitesse_min": 15.388338378985289,
+    "vitesse_max": 49.859025149105534,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 39.48079855440499,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 5
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 27.661256952423134,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 4
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 18.747890630953975,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 3
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 21.489217725553825,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 4,
+    "vehicules_actifs": 13,
+    "pression_reseau": 0.26755852842809363
+  },
+  {
+    "tour": 14,
+    "delta_t": 1,
+    "vitesse_moyenne": 27.00750109269469,
+    "vitesse_min": 12.84610006987094,
+    "vitesse_max": 45.6029986648114,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 34.7269432136935,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 5
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 25.6105426357518,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 4
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 18.086002465425466,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 3
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 23.338385171223475,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 4,
+    "vehicules_actifs": 13,
+    "pression_reseau": 0.2508361204013378
+  },
+  {
+    "tour": 15,
+    "delta_t": 1,
+    "vitesse_moyenne": 26.55160454269868,
+    "vitesse_min": 12.045225232654472,
+    "vitesse_max": 47.426470559373435,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 32.54079238696166,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 24.468919341611123,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 4
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 18.491499881180307,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 3
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 24.712561595937284,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 4,
+    "vehicules_actifs": 14,
+    "pression_reseau": 0.26755852842809363
+  },
+  {
+    "tour": 16,
+    "delta_t": 1,
+    "vitesse_moyenne": 25.64942713752514,
+    "vitesse_min": 12.476570367551945,
+    "vitesse_max": 39.73297485967372,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 28.207296512096377,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 24.20129243595471,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 4
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 19.698235317700494,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 3
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 27.83724319682354,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 4,
+    "vehicules_actifs": 15,
+    "pression_reseau": 0.2842809364548495
+  },
+  {
+    "tour": 17,
+    "delta_t": 1,
+    "vitesse_moyenne": 26.674612449421087,
+    "vitesse_min": 13.896923917744624,
+    "vitesse_max": 37.234214939031276,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 28.3443986752951,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 5
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 24.83409656600659,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 4
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 21.582915211273985,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 3
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 33.33624328912946,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 4,
+    "vehicules_actifs": 14,
+    "pression_reseau": 0.2842809364548495
+  },
+  {
+    "tour": 18,
+    "delta_t": 1,
+    "vitesse_moyenne": 28.62821443457798,
+    "vitesse_min": 16.17771019898985,
+    "vitesse_max": 42.23416703013796,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 29.19520263851079,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 26.349331119762663,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 4
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 24.045219328985883,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 3
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 36.215370079640465,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 4,
+    "vehicules_actifs": 15,
+    "pression_reseau": 0.26755852842809363
+  },
+  {
+    "tour": 19,
+    "delta_t": 1,
+    "vitesse_moyenne": 29.590386908850338,
+    "vitesse_min": 19.095566862272968,
+    "vitesse_max": 46.47417793792302,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 27.60918820195513,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 28.50359655039421,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 4
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 26.80063835145853,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 3
+      },
+      {
+        "route": "D4",
+        "vitesse_moyenne": 37.21419173781675,
+        "seuil_congestion": 42.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 4,
+    "vehicules_actifs": 15,
+    "pression_reseau": 0.26755852842809363
+  },
+  {
+    "tour": 20,
+    "delta_t": 1,
+    "vitesse_moyenne": 31.440336644209864,
+    "vitesse_min": 18.54582454580415,
+    "vitesse_max": 49.65164051793042,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 28.67770028860014,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 7
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 31.538949524000948,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 5
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 29.479256551085072,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 3
+      }
+    ],
+    "routes_congestionnees": 3,
+    "vehicules_actifs": 17,
+    "pression_reseau": 0.3010033444816053
+  },
+  {
+    "tour": 21,
+    "delta_t": 1,
+    "vitesse_moyenne": 33.28570029282458,
+    "vitesse_min": 25.28401708171888,
+    "vitesse_max": 53.1434208750906,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 30.297411648316114,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      },
+      {
+        "route": "B2",
+        "vitesse_moyenne": 34.53154728241959,
+        "seuil_congestion": 36.0,
+        "nb_vehicules": 5
+      }
+    ],
+    "routes_congestionnees": 2,
+    "vehicules_actifs": 17,
+    "pression_reseau": 0.3010033444816053
+  },
+  {
+    "tour": 22,
+    "delta_t": 1,
+    "vitesse_moyenne": 34.905136232378446,
+    "vitesse_min": 22.23103031553505,
+    "vitesse_max": 55.664643692516385,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 31.731041029146734,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 17,
+    "pression_reseau": 0.2842809364548495
+  },
+  {
+    "tour": 23,
+    "delta_t": 1,
+    "vitesse_moyenne": 36.73921389991389,
+    "vitesse_min": 21.629924148578127,
+    "vitesse_max": 57.012466996963255,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 33.35430364909178,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 16,
+    "pression_reseau": 0.2842809364548495
+  },
+  {
+    "tour": 24,
+    "delta_t": 1,
+    "vitesse_moyenne": 37.76713630215521,
+    "vitesse_min": 23.88747810800926,
+    "vitesse_max": 50.17912239591332,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 37.54780197959494,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 18,
+    "pression_reseau": 0.31772575250836116
+  },
+  {
+    "tour": 25,
+    "delta_t": 1,
+    "vitesse_moyenne": 38.970832181598695,
+    "vitesse_min": 19.533530630051562,
+    "vitesse_max": 49.80872918989534,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 38.73436747266476,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 7
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 18,
+    "pression_reseau": 0.31772575250836116
+  },
+  {
+    "tour": 26,
+    "delta_t": 1,
+    "vitesse_moyenne": 41.506354081705545,
+    "vitesse_min": 24.165826926010745,
+    "vitesse_max": 54.090533404861425,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 39.709957763546484,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 7
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 16,
+    "pression_reseau": 0.3010033444816053
+  },
+  {
+    "tour": 27,
+    "delta_t": 1,
+    "vitesse_moyenne": 43.20910962485591,
+    "vitesse_min": 24.20517837230505,
+    "vitesse_max": 57.172450798983505,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 43.351728388025236,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 15,
+    "pression_reseau": 0.26755852842809363
+  },
+  {
+    "tour": 28,
+    "delta_t": 1,
+    "vitesse_moyenne": 41.82635647739893,
+    "vitesse_min": 26.423232383443345,
+    "vitesse_max": 58.299649944217684,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 45.04587449873747,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 16,
+    "pression_reseau": 0.26755852842809363
+  },
+  {
+    "tour": 29,
+    "delta_t": 1,
+    "vitesse_moyenne": 41.44532481296791,
+    "vitesse_min": 20.184407930657027,
+    "vitesse_max": 60.00970203965853,
+    "zones_congestion": [
+      {
+        "route": "C3",
+        "vitesse_moyenne": 29.87317418989155,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 1,
+    "vehicules_actifs": 15,
+    "pression_reseau": 0.26755852842809363
+  },
+  {
+    "tour": 30,
+    "delta_t": 1,
+    "vitesse_moyenne": 40.64155950123186,
+    "vitesse_min": 14.934312059639101,
+    "vitesse_max": 59.51800237508067,
+    "zones_congestion": [
+      {
+        "route": "A1",
+        "vitesse_moyenne": 47.638938736786606,
+        "seuil_congestion": 48.0,
+        "nb_vehicules": 6
+      },
+      {
+        "route": "C3",
+        "vitesse_moyenne": 27.182846893878395,
+        "seuil_congestion": 30.0,
+        "nb_vehicules": 4
+      }
+    ],
+    "routes_congestionnees": 2,
+    "vehicules_actifs": 16,
+    "pression_reseau": 0.2842809364548495
+  }
+]

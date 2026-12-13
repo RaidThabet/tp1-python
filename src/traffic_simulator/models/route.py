@@ -2,13 +2,13 @@
 
 import math
 
-from core.exceptions import (
+from traffic_simulator.core.exceptions import (
     ParametreInvalideError,
     RoutePleineError,
     VehiculeDejaPresentError,
     VehiculeInvalideError,
 )
-from performance import calculer_vitesse_cible
+from traffic_simulator.performance import calculer_vitesse_cible
 
 
 class Route:

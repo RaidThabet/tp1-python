@@ -8,17 +8,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-def afficher_statistiques(statistiques):
+def afficher_statistiques(statistiques, fichier_sortie="statistiques.png"):
     """Affiche un petit graphique Matplotlib des vitesses moyennes.
 
-    Le graphique est enregistré sous ``statistiques.png`` à côté de ce module
-    (backend ``Agg``, donc sans affichage interactif), puis un résumé textuel
-    du dernier tour est imprimé sur la sortie standard.
+    Le graphique est enregistré dans ``fichier_sortie`` (backend ``Agg``, donc
+    sans affichage interactif), puis un résumé textuel du dernier tour est
+    imprimé sur la sortie standard.
 
     Args:
         statistiques: Liste de statistiques produite par
-            :meth:`core.simulateur.Simulateur.lancer_simulation`. Si la liste
-            est vide, un message est affiché et aucun graphique n'est créé.
+            :meth:`traffic_simulator.core.simulateur.Simulateur.lancer_simulation`.
+            Si la liste est vide, un message est affiché et aucun graphique
+            n'est créé.
+        fichier_sortie: Chemin du fichier image à écrire. Par défaut
+            ``statistiques.png`` dans le répertoire courant, afin de ne pas
+            écrire dans le dossier d'installation du package.
     """
     if not statistiques:
         print("Aucune statistique disponible.")
@@ -59,7 +63,8 @@ def afficher_statistiques(statistiques):
     ax_congestion.legend(handles_congestion + handles_charge, labels_congestion + labels_charge, fontsize=8)
 
     plt.tight_layout()
-    image_path = Path(__file__).resolve().parent / "statistiques.png"
+    image_path = Path(fichier_sortie).expanduser().resolve()
+    image_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(image_path, dpi=150)
     plt.close()
     print(f"Graphique enregistré: {image_path}")

@@ -2,8 +2,8 @@
 
 import pytest
 
-from core.analyseur import Analyseur
-from core.exceptions import (
+from traffic_simulator.core.analyseur import Analyseur
+from traffic_simulator.core.exceptions import (
     CalculStatistiqueError,
     ConfigurationInvalideError,
     DonneesManquantesError,
@@ -14,9 +14,9 @@ from core.exceptions import (
     VehiculeDejaPresentError,
     VehiculeInvalideError,
 )
-from core.simulateur import Simulateur
-from models.route import Route
-from models.vehicule import Vehicule
+from traffic_simulator.core.simulateur import Simulateur
+from traffic_simulator.models.route import Route
+from traffic_simulator.models.vehicule import Vehicule
 
 
 def test_exceptions_personnalisees_heritent_des_exceptions_natives():

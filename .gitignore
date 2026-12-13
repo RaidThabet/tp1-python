@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 docs/_build/
 build/
+*.egg-info/
 *.so
 *.c
 *.prof

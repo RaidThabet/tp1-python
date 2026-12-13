@@ -13,10 +13,13 @@ except ImportError as exc:  # pragma: no cover
 
 
 extensions = [
-    Extension("performance.kernels_cython", ["performance/kernels_cython.pyx"]),
+    Extension(
+        "traffic_simulator.performance.kernels_cython",
+        ["src/traffic_simulator/performance/kernels_cython.pyx"],
+    ),
 ]
 
 setup(
-    name="simulateur-trafic-cython",
+    name="traffic-simulator-cython",
     ext_modules=cythonize(extensions, language_level=3),
 )

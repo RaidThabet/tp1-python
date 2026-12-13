@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from core.exceptions import FichierConfigurationIntrouvableError
-from core.simulateur import Simulateur
+from traffic_simulator.core.exceptions import FichierConfigurationIntrouvableError
+from traffic_simulator.core.simulateur import Simulateur
 
 
 def test_configuration_par_defaut():

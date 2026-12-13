@@ -1,6 +1,6 @@
 """Analyseur de statistiques pour la simulation de trafic."""
 
-from core.exceptions import CalculStatistiqueError, DonneesManquantesError
+from traffic_simulator.core.exceptions import CalculStatistiqueError, DonneesManquantesError
 
 
 class Analyseur:

@@ -2,7 +2,7 @@
 
 import json
 
-from out.export import exporter_statistiques
+from traffic_simulator.out.export import exporter_statistiques
 
 
 def test_export_ecrit_le_json(tmp_path):

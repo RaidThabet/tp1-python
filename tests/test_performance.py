@@ -2,8 +2,8 @@
 
 import pytest
 
-import performance
-from performance import kernels
+from traffic_simulator import performance
+from traffic_simulator.performance import kernels
 
 MOTEURS = [kernels]
 if performance.moteur_actif() != "python":

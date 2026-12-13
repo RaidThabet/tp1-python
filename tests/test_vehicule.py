@@ -2,9 +2,9 @@
 
 import pytest
 
-from core.exceptions import VehiculeInvalideError
-from models.route import Route
-from models.vehicule import Vehicule
+from traffic_simulator.core.exceptions import VehiculeInvalideError
+from traffic_simulator.models.route import Route
+from traffic_simulator.models.vehicule import Vehicule
 
 
 def test_initialisation_conserve_les_attributs():

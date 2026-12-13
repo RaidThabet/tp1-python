@@ -36,6 +36,12 @@ source .venv/bin/activate
 pip install -e .
 ```
 
+Ou depuis une distribution construite :
+
+```bash
+pip install dist/traffic_simulator_raidthabet-1.0.0-py3-none-any.whl
+```
+
 Pour installer également les outils de test et de documentation :
 
 ```bash
@@ -51,25 +57,27 @@ python main.py
 ```
 
 Le script affiche un résumé dans la console, enregistre le graphique dans
-`out/statistiques.png` et peut exporter les résultats en JSON.
+`statistiques.png` et peut exporter les résultats en JSON.
 
 Exemple d'utilisation directe dans du code Python :
 
 ```python
-from core.simulateur import Simulateur
-from out.affichage import afficher_statistiques
-from out.export import exporter_statistiques
+from traffic_simulator import (
+    Simulateur,
+    afficher_statistiques,
+    exporter_statistiques,
+)
 
 # Réseau de démonstration par défaut
 simulateur = Simulateur()
 
-# Ou charger une configuration JSON :
+# Ou charger la configuration fournie avec le package :
 # simulateur = Simulateur("data/config_reseau.json")
 
 statistiques = simulateur.lancer_simulation(n_tours=30, delta_t=1)
 
-afficher_statistiques(statistiques)
-exporter_statistiques(statistiques, "out/resultats.json")
+afficher_statistiques(statistiques, "statistiques.png")
+exporter_statistiques(statistiques, "resultats.json")
 
 dernier_tour = statistiques[-1]
 print(dernier_tour["vitesse_moyenne"])
@@ -94,6 +102,37 @@ Format d'une configuration JSON :
   ]
 }
 ```
+
+## Installation depuis TestPyPI
+
+Le nom `traffic-simulator` étant refusé par TestPyPI (trop proche d'un projet
+existant), la distribution publiée porte le nom
+`traffic-simulator-raidthabet` :
+
+```bash
+python -m venv client_env
+source client_env/bin/activate
+pip install \
+  --index-url https://test.pypi.org/simple/ \
+  --extra-index-url https://pypi.org/simple \
+  traffic-simulator-raidthabet==1.0.0
+```
+
+Page du package :
+https://test.pypi.org/project/traffic-simulator-raidthabet/1.0.0/
+
+## Client de démonstration
+
+`client.py` est indépendant du projet source. Il charge la configuration
+embarquée, ajoute une route et trois véhicules, lance 30 tours, affiche le
+bilan et exporte les résultats :
+
+```bash
+python client.py
+```
+
+La sortie attendue est conservée dans `client_execution.txt` et les résultats
+sont écrits dans `resultats_client.json`.
 
 ## Tests
 
@@ -132,7 +171,8 @@ python setup_cython.py build_ext --inplace
 pip install numba
 ```
 
-Le moteur actif est exposé par `performance.moteur_actif()`.
+Le moteur actif est exposé par
+`traffic_simulator.performance.moteur_actif()`.
 
 ## Couverture des tests
 
@@ -156,21 +196,19 @@ Ouvrir ensuite `docs/_build/html/index.html`.
 
 ```
 tp1/
-├── core/                  # moteur de simulation et analyseur
-│   ├── analyseur.py
-│   └── simulateur.py
-├── models/                # véhicules, routes, réseau
-│   ├── reseau.py
-│   ├── route.py
-│   └── vehicule.py
-├── out/                   # affichage et export des résultats
-│   ├── affichage.py
-│   └── export.py
+├── src/traffic_simulator/ # package distribuable
+│   ├── core/              # moteur de simulation et analyseur
+│   ├── models/            # véhicules, routes, réseau
+│   ├── out/               # affichage et export des résultats
+│   ├── performance/       # noyaux Python, Numba, Cython
+│   └── data/              # configuration du réseau
 ├── tests/                 # tests unitaires pytest
 ├── docs/                  # sources et sortie Sphinx
-├── data/                  # configuration du réseau
+├── dist/                  # sdist et wheel construits
+├── client.py              # client indépendant du projet source
 ├── main.py                # point d'entrée de démonstration
 ├── pyproject.toml
+├── LICENSE
 └── README.md
 ```
 

@@ -2,10 +2,10 @@
 
 import pytest
 
-from core.analyseur import Analyseur
-from models.reseau import ReseauRoutier
-from models.route import Route
-from models.vehicule import Vehicule
+from traffic_simulator.core.analyseur import Analyseur
+from traffic_simulator.models.reseau import ReseauRoutier
+from traffic_simulator.models.route import Route
+from traffic_simulator.models.vehicule import Vehicule
 
 
 def test_vitesse_moyenne_ignore_les_vehicules_inactifs():
