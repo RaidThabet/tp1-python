@@ -1,5 +1,7 @@
 # Simulateur de trafic routier
 
+[![CI](https://github.com/RaidThabet/tp1-python/actions/workflows/ci.yml/badge.svg)](https://github.com/RaidThabet/tp1-python/actions/workflows/ci.yml)
+
 Package Python de simulation de déplacement de véhicules sur un réseau
 routier. Il modélise des routes, des véhicules et un réseau, puis fait évoluer
 la circulation tour par tour en collectant des statistiques (vitesses,
@@ -11,6 +13,8 @@ congestion, pression du réseau).
   déplacement, sortie de route et changement de route.
 - Modélisation des routes avec régulation de vitesse selon l'espacement, la
   densité et la pression du réseau.
+- Feux de circulation (`TrafficLight`) associés à une route : cycle
+  `RED → GREEN → ORANGE → RED`, arrêt des véhicules au feu rouge ou orange.
 - Gestion d'un réseau routier composé de routes et d'intersections.
 - Moteur de simulation configurable (nombre de tours, durée d'un tour,
   chargement d'une configuration JSON, injection automatique de véhicules).
@@ -19,6 +23,7 @@ congestion, pression du réseau).
 - Documentation HTML générée avec Sphinx à partir des docstrings.
 - Suite de tests unitaires `pytest` couvrant les cas nominaux, limites et
   invalides.
+- Intégration continue GitHub Actions sur `main` et les branches `feature/*`.
 
 ## Prérequis
 
@@ -39,7 +44,7 @@ pip install -e .
 Ou depuis une distribution construite :
 
 ```bash
-pip install dist/traffic_simulator_raidthabet-1.0.0-py3-none-any.whl
+pip install dist/traffic_simulator_raidthabet-1.1.0-py3-none-any.whl
 ```
 
 Pour installer également les outils de test et de documentation :
@@ -83,6 +88,26 @@ dernier_tour = statistiques[-1]
 print(dernier_tour["vitesse_moyenne"])
 ```
 
+## Feux de circulation
+
+Un feu de circulation suit le cycle `RED → GREEN → ORANGE → RED`. Il est
+associé à une route via les paramètres `feu` et `position_feu` :
+
+```python
+from traffic_simulator import Route, TrafficLight, Vehicule
+
+feu = TrafficLight("F1", red_duration=20, green_duration=25, orange_duration=5)
+route = Route("A1", 12, 80, feu=feu, position_feu=8)
+vehicule = Vehicule(7.0, 50, route, "V1")
+route.ajouter_vehicule(vehicule)
+
+vehicule.avancer(delta_t=1)   # le véhicule s'arrête à 8 km si le feu est rouge
+feu.update(20)               # le feu passe au vert
+vehicule.avancer(delta_t=1)  # le véhicule peut reprendre son déplacement
+```
+
+Chaque tour de simulation met automatiquement à jour les feux du réseau.
+
 Format d'une configuration JSON :
 
 ```json
@@ -92,6 +117,13 @@ Format d'une configuration JSON :
       "nom": "A1",
       "longueur": 12,
       "limite_vitesse": 80,
+      "feu": {
+        "light_id": "F-A1",
+        "position": 8,
+        "red_duration": 20,
+        "green_duration": 25,
+        "orange_duration": 5
+      },
       "vehicules": [
         {"identifiant": "V1", "position": 0, "vitesse": 30}
       ]
@@ -150,6 +182,19 @@ python -m pytest -k congestion -v
 ```
 
 La configuration pytest se trouve dans `pyproject.toml`.
+
+## Intégration continue
+
+Le workflow `.github/workflows/ci.yml` s'exécute à chaque push sur `main` et
+sur les branches `feature/*`, ainsi qu'à chaque Pull Request vers `main`. Il
+installe le package en mode développement et lance toute la suite `pytest`
+avec la couverture, sur Python 3.10 et 3.12.
+
+```bash
+# Reproduire la CI en local
+python -m pip install -e ".[test]"
+python -m pytest -v --cov --cov-report=term-missing
+```
 
 ## Optimisation et profilage
 

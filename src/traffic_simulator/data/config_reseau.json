@@ -4,6 +4,13 @@
       "nom": "A1",
       "longueur": 12,
       "limite_vitesse": 80,
+      "feu": {
+        "light_id": "F-A1",
+        "position": 8,
+        "red_duration": 20,
+        "green_duration": 25,
+        "orange_duration": 5
+      },
       "vehicules": [
         {"identifiant": "V1", "position": 0, "vitesse": 30},
         {"identifiant": "V2", "position": 2, "vitesse": 25}

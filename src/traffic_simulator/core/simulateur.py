@@ -21,6 +21,7 @@ from traffic_simulator.core.exceptions import (
 )
 from traffic_simulator.models.reseau import ReseauRoutier
 from traffic_simulator.models.route import Route
+from traffic_simulator.models.traffic_lights import TrafficLight
 from traffic_simulator.models.vehicule import Vehicule
 
 
@@ -90,10 +91,27 @@ class Simulateur:
 
         try:
             for route_data in donnees.get("routes", []):
+                feu_data = route_data.get("feu")
+                feu = None
+                position_feu = None
+                if feu_data is not None:
+                    if not isinstance(feu_data, dict):
+                        raise TypeError("La section 'feu' doit être un objet JSON.")
+                    feu = TrafficLight(
+                        light_id=feu_data.get("light_id", f"F-{route_data.get('nom', 'Route')}"),
+                        red_duration=feu_data.get("red_duration", 30),
+                        green_duration=feu_data.get("green_duration", 25),
+                        orange_duration=feu_data.get("orange_duration", 5),
+                        state=feu_data.get("state", "RED"),
+                    )
+                    position_feu = feu_data.get("position")
+
                 route = Route(
                     nom=route_data.get("nom", "Route"),
                     longueur=route_data.get("longueur", 0),
                     limite_vitesse=route_data.get("limite_vitesse", 50),
+                    feu=feu,
+                    position_feu=position_feu,
                 )
                 for vehicule_data in route_data.get("vehicules", []):
                     vehicule = Vehicule(
@@ -117,7 +135,13 @@ class Simulateur:
 
     def _config_par_defaut(self):
         """Construit un réseau de démonstration avec trois routes et huit véhicules."""
-        route_a = Route("A1", 12, 80)
+        route_a = Route(
+            "A1",
+            12,
+            80,
+            feu=TrafficLight("F-A1", red_duration=20, green_duration=25, orange_duration=5),
+            position_feu=8,
+        )
         route_b = Route("B2", 16, 60)
         route_c = Route("C3", 10, 50)
 
@@ -229,6 +253,10 @@ class Simulateur:
             for tour in range(1, n_tours + 1):
                 self._injecter_vehicules(tour)
                 pression_reseau = self._pression_reseau()
+
+                for route in self.reseau.routes:
+                    if route.feu is not None:
+                        route.feu.update(delta_t)
 
                 for indice_route, route in enumerate(self.reseau.routes):
                     route.mettre_a_jour_vehicules(

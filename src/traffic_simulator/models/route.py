@@ -25,9 +25,21 @@ class Route:
         vehicules: Liste des véhicules actuellement présents sur la route.
         capacite: Nombre maximal de véhicules acceptés. Par défaut,
             ``max(8, longueur * 1.8)``.
+        feu: Feu de circulation contrôlant l'accès à l'intersection, ou
+            ``None`` si la route n'en possède pas.
+        position_feu: Position du feu sur la route, en kilomètres.
     """
 
-    def __init__(self, nom, longueur, limite_vitesse, vehicules=None, capacite=None):
+    def __init__(
+        self,
+        nom,
+        longueur,
+        limite_vitesse,
+        vehicules=None,
+        capacite=None,
+        feu=None,
+        position_feu=None,
+    ):
         """Initialise une route.
 
         Args:
@@ -38,11 +50,15 @@ class Route:
                 défaut, la route est vide.
             capacite: Capacité maximale de la route. Par défaut,
                 ``max(8, longueur * 1.8)``.
+            feu: Feu de circulation associé à la route, ou ``None``.
+            position_feu: Position du feu sur la route, en kilomètres. Par
+                défaut, le milieu de la route.
 
         Raises:
             TypeError: Si ``longueur`` ou ``limite_vitesse`` n'est pas un
                 nombre.
-            ValueError: Si ``longueur`` ou ``limite_vitesse`` est négatif.
+            ValueError: Si ``longueur`` ou ``limite_vitesse`` est négatif, ou
+                si ``position_feu`` sort des limites de la route.
             ParametreInvalideError: Si ``capacite`` est invalide.
             RoutePleineError: Si la liste initiale dépasse la capacité.
         """
@@ -63,6 +79,16 @@ class Route:
         self.longueur = longueur
         self.limite_vitesse = limite_vitesse
         self.capacite = capacite if capacite is not None else max(8, int(longueur * 1.8))
+        self.feu = feu
+        if position_feu is None:
+            position_feu = longueur / 2
+        if (
+            not isinstance(position_feu, (int, float))
+            or isinstance(position_feu, bool)
+            or not 0 <= position_feu <= longueur
+        ):
+            raise ValueError("position_feu doit être un nombre compris entre 0 et la longueur de la route.")
+        self.position_feu = position_feu
         self.vehicules = list(vehicules) if vehicules is not None else []
         if len(self.vehicules) > self.capacite:
             raise RoutePleineError(
@@ -70,6 +96,38 @@ class Route:
             )
         for vehicule in self.vehicules:
             vehicule.route_actuelle = self
+
+    def associer_feu(self, feu, position=None):
+        """Associe un feu de circulation à la route.
+
+        Args:
+            feu: Feu de circulation à associer.
+            position: Position du feu sur la route, en kilomètres. Par défaut,
+                la position actuelle est conservée.
+
+        Raises:
+            ValueError: Si ``position`` sort des limites de la route.
+        """
+        if position is not None:
+            if (
+                not isinstance(position, (int, float))
+                or isinstance(position, bool)
+                or not 0 <= position <= self.longueur
+            ):
+                raise ValueError(
+                    "position doit être un nombre compris entre 0 et la longueur de la route."
+                )
+            self.position_feu = position
+        self.feu = feu
+        return feu
+
+    def autoriser_passage(self):
+        """Indique si le feu de la route autorise le passage.
+
+        Returns:
+            ``True`` si la route n'a pas de feu ou si le feu est vert.
+        """
+        return self.feu is None or self.feu.can_pass()
 
     def ajouter_vehicule(self, vehicule):
         """Ajoute un véhicule à la route.

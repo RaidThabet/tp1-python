@@ -19,6 +19,11 @@ Modèles
    :undoc-members:
    :show-inheritance:
 
+.. automodule:: traffic_simulator.models.traffic_lights
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 Moteur de simulation
 --------------------
 

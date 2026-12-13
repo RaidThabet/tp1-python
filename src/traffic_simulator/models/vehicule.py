@@ -36,7 +36,9 @@ class Vehicule:
         """Déplace le véhicule sur sa route actuelle en fonction de sa vitesse.
 
         Le véhicule est bloqué à l'extrémité de la route lorsqu'il la dépasse ;
-        sa ``route_actuelle`` est alors mise à ``None``.
+        sa ``route_actuelle`` est alors mise à ``None``. Si la route possède un
+        feu de circulation, le véhicule s'arrête à la position du feu tant que
+        celui-ci n'autorise pas le passage (rouge ou orange).
 
         Args:
             delta_t: Durée écoulée depuis le dernier déplacement, en minutes.
@@ -64,6 +66,14 @@ class Vehicule:
         nouvelle_position, distance_km, sortie = calculer_nouvelle_position(
             self.position, self.vitesse, delta_t, limite_route
         )
+
+        autoriser_passage = getattr(self.route_actuelle, "autoriser_passage", None)
+        if autoriser_passage is not None and not autoriser_passage():
+            position_feu = getattr(self.route_actuelle, "position_feu", None)
+            if position_feu is not None and self.position <= position_feu < nouvelle_position:
+                distance_parcourue = max(0.0, position_feu - self.position)
+                self.position = position_feu
+                return distance_parcourue
 
         if sortie:
             self.position = limite_route
