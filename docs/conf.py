@@ -12,8 +12,8 @@ sys.path.insert(0, os.path.abspath("../src"))
 project = "Simulation de trafic routier"
 author = "ING 3 - Python"
 copyright = "2026, ING 3 - Python"
-release = "1.0.0"
-version = "1.0"
+release = "1.1.0"
+version = "1.1"
 
 extensions = [
     "sphinx.ext.autodoc",
